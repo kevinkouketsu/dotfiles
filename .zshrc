@@ -1,6 +1,13 @@
 # ─── Path ────────────────────────────────────────────────────────────────────
 export PATH="$HOME/.local/bin:$PATH"
 
+# Add Homebrew to path (handles both macOS and Linux)
+if [ -f /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+
 # ─── History ─────────────────────────────────────────────────────────────────
 HISTFILE=~/.zsh_history
 HISTSIZE=50000
@@ -23,29 +30,54 @@ bindkey '^[[A' history-search-backward   # up arrow searches history
 bindkey '^[[B' history-search-forward    # down arrow searches history
 
 # ─── Plugins ─────────────────────────────────────────────────────────────────
+# Helper: source the first path that exists
+_source_if_exists() {
+    for f in "$@"; do
+        [ -f "$f" ] && source "$f" && return
+    done
+}
+
 # Autosuggestions (grey ghost text from history)
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+_source_if_exists \
+    /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /home/linuxbrew/.linuxbrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
+    /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=240'
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 # Syntax highlighting (green = valid command, red = invalid)
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+_source_if_exists \
+    /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    /home/linuxbrew/.linuxbrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+    /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # fzf integration (Ctrl+R for fuzzy history, Ctrl+T for file finder)
-source <(fzf --zsh)
+if command -v fzf &>/dev/null; then
+    source <(fzf --zsh)
+fi
 
 # zoxide (smart cd — use 'z' instead of 'cd')
-eval "$(zoxide init zsh)"
+if command -v zoxide &>/dev/null; then
+    eval "$(zoxide init zsh)"
+fi
 
 # ─── Starship prompt ────────────────────────────────────────────────────────
-eval "$(starship init zsh)"
+if command -v starship &>/dev/null; then
+    eval "$(starship init zsh)"
+fi
 
 # ─── Aliases ─────────────────────────────────────────────────────────────────
-# Modern replacements
-alias ls='eza --icons --group-directories-first'
-alias ll='eza --icons --group-directories-first -la'
-alias lt='eza --icons --group-directories-first --tree --level=2'
-alias cat='bat --paging=never'
+# Modern replacements (only if installed)
+if command -v eza &>/dev/null; then
+    alias ls='eza --icons --group-directories-first'
+    alias ll='eza --icons --group-directories-first -la'
+    alias lt='eza --icons --group-directories-first --tree --level=2'
+fi
+if command -v bat &>/dev/null; then
+    alias cat='bat --paging=never'
+fi
 
 # Git shortcuts
 alias gs='git status'
