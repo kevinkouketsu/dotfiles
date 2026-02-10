@@ -34,7 +34,7 @@ elif [ "$OS" = "Linux" ]; then
     echo "==> Installing tools via apt..."
     sudo apt update
     sudo apt install -y zsh zsh-autosuggestions zsh-syntax-highlighting \
-        fzf bat unzip fontconfig curl git
+        bat unzip fontconfig curl git
 
     # eza (not in older apt repos — use cargo or binary)
     if ! command -v eza &>/dev/null; then
@@ -46,6 +46,13 @@ elif [ "$OS" = "Linux" ]; then
     if command -v batcat &>/dev/null && ! command -v bat &>/dev/null; then
         mkdir -p ~/.local/bin
         ln -sf "$(which batcat)" ~/.local/bin/bat
+    fi
+
+    # fzf (latest version from git — apt version is too old)
+    if [ ! -d "$HOME/.fzf" ]; then
+        echo "==> Installing fzf (latest)..."
+        git clone --depth 1 https://github.com/junegunn/fzf.git "$HOME/.fzf"
+        "$HOME/.fzf/install" --all --no-bash --no-fish
     fi
 
     # Tools not always in Linux repos — install via their official methods

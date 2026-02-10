@@ -26,8 +26,11 @@ zstyle ':completion:*' menu select                     # arrow-key driven menu
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
 # ─── Key bindings ────────────────────────────────────────────────────────────
-bindkey '^[[A' history-search-backward   # up arrow searches history
-bindkey '^[[B' history-search-forward    # down arrow searches history
+bindkey '^[[A' history-search-backward   # Up arrow searches history
+bindkey '^[[B' history-search-forward    # Down arrow searches history
+bindkey '^[[1;5C' forward-word           # Ctrl+Right → move one word forward
+bindkey '^[[1;5D' backward-word          # Ctrl+Left  → move one word back
+bindkey '^H' backward-kill-word          # Ctrl+Backspace → delete word back
 
 # ─── Plugins ─────────────────────────────────────────────────────────────────
 # Helper: source the first path that exists
@@ -55,7 +58,15 @@ _source_if_exists \
 
 # fzf integration (Ctrl+R for fuzzy history, Ctrl+T for file finder)
 if command -v fzf &>/dev/null; then
-    source <(fzf --zsh)
+    if fzf --zsh &>/dev/null 2>&1; then
+        source <(fzf --zsh)
+    else
+        _source_if_exists \
+            "$HOME/.fzf.zsh" \
+            /usr/share/doc/fzf/examples/key-bindings.zsh
+        _source_if_exists \
+            /usr/share/doc/fzf/examples/completion.zsh
+    fi
 fi
 
 # zoxide (smart cd — use 'z' instead of 'cd')
