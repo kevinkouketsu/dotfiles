@@ -1,0 +1,40 @@
+# Ghostty terminal configuration
+# Docs: https://ghostty.org/docs/config
+
+# ─── Font ────────────────────────────────────────────────────────────────────
+font-size = 14
+font-family = "JetBrains Mono"
+# font-family = "FiraCode Nerd Font"  # alternative — uncomment if preferred
+adjust-cell-height = 20%
+
+# ─── Theme ───────────────────────────────────────────────────────────────────
+theme = catppuccin-mocha
+background-opacity = 0.95
+
+# ─── Window ──────────────────────────────────────────────────────────────────
+window-padding-x = 10
+window-padding-y = 8
+window-decoration = true
+macos-titlebar-style = tabs
+confirm-close-surface = false
+
+# ─── Behavior ────────────────────────────────────────────────────────────────
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+scrollback-limit = 50000
+
+# ─── Cursor ──────────────────────────────────────────────────────────────────
+cursor-style = bar
+cursor-style-blink = true
+
+# ─── Keybindings ─────────────────────────────────────────────────────────────
+# Split panes (like iTerm2)
+keybind = super+d=new_split:right
+keybind = super+shift+d=new_split:down
+keybind = super+w=close_surface
+
+# Navigate between panes
+keybind = super+alt+left=goto_split:left
+keybind = super+alt+right=goto_split:right
+keybind = super+alt+up=goto_split:top
+keybind = super+alt+down=goto_split:bottom
