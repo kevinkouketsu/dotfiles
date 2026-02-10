@@ -1,0 +1,2 @@
+# Force LF line endings on all platforms (prevents CRLF issues on WSL/Windows)
+* text=auto eol=lf

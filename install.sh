@@ -31,30 +31,21 @@ if [ "$OS" = "Darwin" ]; then
 
 elif [ "$OS" = "Linux" ]; then
     # ── Linux: detect package manager ────────────────────────────────────────
-    if command -v apt &>/dev/null; then
-        echo "==> Installing tools via apt..."
-        sudo apt update
-        sudo apt install -y zsh zsh-autosuggestions zsh-syntax-highlighting fzf bat
+    echo "==> Installing tools via apt..."
+    sudo apt update
+    sudo apt install -y zsh zsh-autosuggestions zsh-syntax-highlighting \
+        fzf bat unzip fontconfig curl git
 
-        # eza (not in older apt repos — use cargo or binary)
-        if ! command -v eza &>/dev/null; then
-            echo "==> Installing eza via cargo..."
-            cargo install eza 2>/dev/null || echo "    Skipped eza (install Rust first: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh)"
-        fi
+    # eza (not in older apt repos — use cargo or binary)
+    if ! command -v eza &>/dev/null; then
+        echo "==> Installing eza via cargo..."
+        cargo install eza 2>/dev/null || echo "    Skipped eza (install Rust first: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh)"
+    fi
 
-        # bat is named 'batcat' on Debian/Ubuntu
-        if command -v batcat &>/dev/null && ! command -v bat &>/dev/null; then
-            mkdir -p ~/.local/bin
-            ln -sf "$(which batcat)" ~/.local/bin/bat
-        fi
-
-    elif command -v dnf &>/dev/null; then
-        echo "==> Installing tools via dnf..."
-        sudo dnf install -y zsh zsh-autosuggestions zsh-syntax-highlighting fzf bat eza
-
-    elif command -v pacman &>/dev/null; then
-        echo "==> Installing tools via pacman..."
-        sudo pacman -S --noconfirm zsh zsh-autosuggestions zsh-syntax-highlighting fzf bat eza zoxide starship
+    # bat is named 'batcat' on Debian/Ubuntu
+    if command -v batcat &>/dev/null && ! command -v bat &>/dev/null; then
+        mkdir -p ~/.local/bin
+        ln -sf "$(which batcat)" ~/.local/bin/bat
     fi
 
     # Tools not always in Linux repos — install via their official methods
