@@ -1,5 +1,8 @@
-# Starship prompt configuration
+# Starship prompt configuration (macOS, Linux, WSL)
 # Docs: https://starship.rs/config/
+#
+# Windows uses starship.windows.toml: the same settings, except the language
+# modules omit $version (spawning processes is slow there). Keep both in sync.
 
 # Timeout for commands (ms)
 command_timeout = 1000

@@ -26,7 +26,7 @@ if (Get-Module -ListAvailable PSReadLine) {
 
 # --- Tools (each one only if installed) --------------------------------------
 if (Get-Command starship -ErrorAction SilentlyContinue) {
-    $env:STARSHIP_CONFIG = Join-Path $DotfilesDir 'starship.toml'
+    $env:STARSHIP_CONFIG = Join-Path $DotfilesDir 'starship.windows.toml'
     Invoke-Expression (& starship init powershell)
 }
 
